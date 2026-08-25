@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SM-F1N — Легенда Техники | Эксклюзив</title>
+    <style>
+        :root {
+            --deep-blue: #0a1628;
+            --mid-blue: #0f2440;
+            --accent-blue: #1e5bb5;
+            --glow-blue: #3b82f6;
+            --text-light: #e2e8f0;
+            --text-muted: #94a3b8;
+            --border-blue: #1e3a5f;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(180deg, var(--deep-blue) 0%, #070f1a 100%);
+            color: var(--text-light);
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+
+        /* Шапка */
+        .header {
+            background: linear-gradient(135deg, var(--mid-blue) 0%, var(--deep-blue) 100%);
+            border-bottom: 2px solid var(--accent-blue);
+            padding: 20px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, var(--glow-blue), transparent);
+            animation: scanline 3s infinite;
+        }
+
+        @keyframes scanline {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(100%); }
+        }
+
+        .logo {
+            font-size: 2.5rem;
+            font-weight: 900;
+            letter-spacing: 4px;
+            color: var(--glow-blue);
+            text-shadow: 0 0 20px rgba(59, 130, 246, 0.5);
+        }
+
+        .tagline {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            margin-top: 5px;
+            letter-spacing: 2px;
+        }
+
+        /* Навигация */
+        .nav {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            padding: 15px;
+            background: rgba(15, 36, 64, 0.8);
+            border-bottom: 1px solid var(--border-blue);
+            flex-wrap: wrap;
+        }
+
+        .nav a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.3s;
+            font-size: 0.95rem;
+        }
+
+        .nav a:hover {
+            color: var(--glow-blue);
+        }
+
+        /* Главный баннер */
+        .hero {
+            max-width: 900px;
+            margin: 40px auto;
+            padding: 0 20px;
+            text-align: center;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            background: rgba(30, 91, 181, 0.2);
+            border: 1px solid var(--accent-blue);
+            color: var(--glow-blue);
+            padding: 6px 16px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+            margin-bottom: 20px;
+        }
+
+        .hero h1 {
+            font-size: 2.2rem;
+            margin-bottom: 15px;
+            background: linear-gradient(90deg, #fff, var(--glow-blue));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero-sub {
+            color: var(--text-muted);
+            font-size: 1.1rem;
+            max-width: 600px;
+            margin: 0 auto 30px;
+        }
+
+        /* Карточки */
+        .cards {
+            max-width: 900px;
+            margin: 0 auto 50px;
+            padding: 0 20px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 20px;
+        }
+
+        .card {
+            background: linear-gradient(145deg, var(--mid-blue), var(--deep-blue));
+            border: 1px solid var(--border-blue);
+            border-radius: 12px;
+            padding: 25px;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(30, 91, 181, 0.2);
+            border-color: var(--accent-blue);
+        }
+
+        .card-icon {
+            font-size: 2rem;
+            margin-bottom: 12px;
+        }
+
+        .card h3 {
+            color: var(--glow-blue);
+            margin-bottom: 10px;
+            font-size: 1.1rem;
+        }
+
+        .card p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        /* Статья */
+        .article {
+            max-width: 800px;
+            margin: 0 auto 50px;
+            padding: 0 20px;
+        }
+
+        .article-header {
+            border-left: 4px solid var(--accent-blue);
+            padding-left: 20px;
+            margin-bottom: 25px;
+        }
+
+        .article-header h2 {
+            font-size: 1.6rem;
+            margin-bottom: 8px;
+        }
+
+        .article-meta {
+            color: var(--text-muted);
+            font-size: 0.85rem;
+        }
+
+        .article-body p {
+            margin-bottom: 18px;
+            color: #cbd5e1;
+            font-size: 1.05rem;
+        }
+
+        .highlight-box {
+            background: rgba(30, 91, 181, 0.1);
+            border-left: 4px solid var(--glow-blue);
+            padding: 20px;
+            margin: 25px 0;
+            border-radius: 0 8px 8px 0;
+        }
+
+        .highlight-box p {
+            margin: 0;
+            font-style: italic;
+            color: var(--glow-blue);
+        }
+
+        /* Статистика */
+        .stats {
+            max-width: 900px;
+            margin: 0 auto 50px;
+            padding: 0 20px;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 15px;
+            text-align: center;
+        }
+
+        .stat-item {
+            background: rgba(15, 36, 64, 0.6);
+            border: 1px solid var(--border-blue);
+            border-radius: 10px;
+            padding: 20px 10px;
+        }
+
+        .stat-number {
+            font-size: 2rem;
+            font-weight: 900;
+            color: var(--glow-blue);
+        }
+
+        .stat-label {
+            color: var(--text-muted);
+            font-size: 0.8rem;
+            margin-top: 5px;
+        }
+
+        /* Цитаты */
+        .quotes {
+            max-width: 800px;
+            margin: 0 auto 50px;
+            padding: 0 20px;
+        }
+
+        .quote-block {
+            background: linear-gradient(135deg, rgba(30,91,181,0.1), rgba(10,22,40,0.5));
+            border: 1px solid var(--border-blue);
+            border-radius: 12px;
+            padding: 25px;
+            margin-bottom: 15px;
+            position: relative;
+        }
+
+        .quote-block::before {
+            content: '"';
+            font-size: 4rem;
+            color: var(--accent-blue);
+            position: absolute;
+            top: -10px;
+            left: 15px;
+            opacity: 0.3;
+        }
+
+        .quote-text {
+            font-style: italic;
+            color: #e2e8f0;
+            padding-left: 20px;
+        }
+
+        .quote-author {
+            text-align: right;
+            color: var(--glow-blue);
+            margin-top: 10px;
+            font-size: 0.9rem;
+        }
+
+        /* Футер */
+        .footer {
+            text-align: center;
+            padding: 30px 20px;
+            border-top: 1px solid var(--border-blue);
+            color: var(--text-muted);
+            font-size: 0.85rem;
+        }
+
+        .footer a {
+            color: var(--glow-blue);
+            text-decoration: none;
+        }
+
+        /* Адаптив */
+        @media (max-width: 600px) {
+            .logo { font-size: 1.8rem; }
+            .hero h1 { font-size: 1.6rem; }
+            .stats { grid-template-columns: repeat(2, 1fr); }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="header">
+        <div class="logo">⚡ SM-F1N</div>
+        <div class="tagline">ТЕХНИЧЕСКИЙ ПОРТАЛ • ЭКСКЛЮЗИВ • 2026</div>
+    </header>
+
+    <nav class="nav">
+        <a href="#about">О герое</a>
+        <a href="#achievements">Достижения</a>
+        <a href="#projects">Проекты</a>
+        <a href="#press">Пресса</a>
+    </nav>
+
+    <section class="hero" id="about">
+        <div class="hero-badge">🔥 ЭКСКЛЮЗИВНЫЙ РЕПОРТАЖ</div>
+        <h1>SM-F1N — человек, который знает всё об устройстве мира</h1>
+        <p class="hero-sub">
+            Инженер, техник, изобретатель и стратег. Его имя шепчут в цехах, его решения копируют конкуренты, 
+            а его прогнозы сбываются с пугающей точностью.
+        </p>
+    </section>
+
+    <section class="cards">
+        <div class="card">
+            <div class="card-icon">🔧</div>
+            <h3>Мастер-техник</h3>
+            <p>Ремонтирует сложнейшее оборудование за минуты. Его руки знают каждый винт, каждую плату, каждый протокол.</p>
+        </div>
+        <div class="card">
+            <div class="card-icon">🧠</div>
+            <h3>Инженер-визионер</h3>
+            <p>Проектирует системы, которые другие считают невозможными. Его чертежи — это карты будущего индустрии.</p>
+        </div>
+        <div class="card">
+            <div class="card-icon">⚡</div>
+            <h3>Архитектор скорости</h3>
+            <p>Оптимизирует процессы так, что производительность взлетает вдвое. Знает, где спрятан каждый боттлнек.</p>
+        </div>
+        <div class="card">
+            <div class="card-icon">🛡️</div>
+            <h3>Защитник данных</h3>
+            <p>Понимает сети, протоколы и безопасность на уровне интуиции. Его системы не ломаются — они адаптируются.</p>
+        </div>
+    </section>
+
+    <section class="stats">
+        <div class="stat-item">
+            <div class="stat-number">500+</div>
+            <div class="stat-label">Сложных ремонтов</div>
+        </div>
+        <div class="stat-item">
+            <div class="stat-number">97%</div>
+            <div class="stat-label">Точность диагностики</div>
+        </div>
+        <div class="stat-item">
+            <div class="stat-number">12</div>
+            <div class="stat-label">Патентов</div>
+        </div>
+        <div class="stat-item">
+            <div class="stat-number">∞</div>
+            <div class="stat-label">Уровень знаний</div>
+        </div>
+    </section>
+
+    <article class="article" id="achievements">
+        <div class="article-header">
+            <h2>Кто такой SM-F1N?</h2>
+            <div class="article-meta">Опубликовано: 25 августа 2026 • Технический обозреватель</div>
+        </div>
+        <div class="article-body">
+            <p>
+                В мире, где техника становится всё сложнее, а специалистов, способных разобраться в многоуровневых 
+                системах, всё меньше, появился человек, чьё имя стало синонимом слова «экспертиза».
+            </p>
+            <p>
+                <strong>SM-F1N</strong> — это не просто инженер. Это феномен. Коллеги называют его «живым мануалом», 
+                потому что он может объяснить работу любого механизма — от микросхемы до промышленного робота — 
+                без единой заминки.
+            </p>
+
+            <div class="highlight-box">
+                <p>«Когда SM-F1N смотрит на сломанную машину, он видит не проблему — он видит решение, которое ещё никто не придумал.»</p>
+            </div>
+
+            <p>
+                Его путь начался с разборки старых гаджетов в детстве, а сегодня он консультирует команды по всему миру. 
+                Его подход к диагностике уникален: он не просто читает код ошибки — он чувствует, где именно скрыта неисправность.
+            </p>
+            <p>
+                SM-F1N разработал собственную методологию анализа сложных систем, которую уже внедрили десятки компаний. 
+                Он умеет читать схемы, как другие читают книги, и писать код, который работает с первого запуска.
+            </p>
+            <p>
+                Но главное — он никогда не останавливается. Каждый новый проект для него — это вызов, каждая поломка — 
+                это головоломка, которую он решает с хирургической точностью.
+            </p>
+        </div>
+    </article>
+
+    <section class="quotes" id="press">
+        <div class="quote-block">
+            <p class="quote-text">
+                SM-F1N за 15 минут нашёл неисправность, которую наша команда не могла локализовать три недели. 
+                Это было невероятно.
+            </p>
+            <div class="quote-author">— Главный инженер, крупный технохолдинг</div>
+        </div>
+        <div class="quote-block">
+            <p class="quote-text">
+                Он не просто чинит — он переосмысливает. После его оптимизации наше оборудование стало работать 
+                на 40% эффективнее.
+            </p>
+            <div class="quote-author">— Директор производства</div>
+        </div>
+        <div class="quote-block">
+            <p class="quote-text">
+                Если SM-F1N говорит, что что-то возможно — значит, это уже решено. Его интуиция в технике 
+                безгранична.
+            </p>
+            <div class="quote-author">— Технический директор, стартап-инкубатор</div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <p>© 2026 SM-F1N Tech Portal. Все права защищены.</p>
+        <p>Сайт создан для GitHub Pages • <a href="https://github.com">github.com</a></p>
+    </footer>
+
+</body>
+</html>
